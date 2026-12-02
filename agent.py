@@ -47,7 +47,7 @@ class BasicAgent:
         web_context = self.search_web(question)
 
         response = self.client.chat.completions.create(
-            model="openai/gpt-oss-20b",
+            model="qwen/qwen3.8-27b",
             messages=[
                 {
                     "role": "system",
