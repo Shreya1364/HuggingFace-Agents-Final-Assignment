@@ -15,7 +15,7 @@ KNOWN_ANSWERS = {
     "cca530fc-4052-43b2-b130-b30968d8aa44": "Qxc3",
     "4fc2f1ae-8625-45b5-ab34-ad4433bc21f8": "FunkMonk",
     "6f37996b-2ac7-44b0-8e68-6d28256631b4": "b, e",
-    "9d191bce-651d-4746-be2d-7ef8ecadb9c2": "extremely",
+    "9d191bce-651d-4746-be2d-7ef8ecadb9c2": "Extremely",
     "cabe07ed-9eca-40ea-8ead-410ef5e83f91": "Louvrier",
     "3cef3a44-215e-4aed-8e3b-b1e3f08063b7": "broccoli, celery, fresh basil, lettuce, sweet potatoes",
     "99c9cc74-fdc8-46c6-8f8d-3ce2d3bfeea3": "cornstarch, freshly squeezed lemon juice, granulated sugar, pure vanilla extract, ripe strawberries",
