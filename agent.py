@@ -1,8 +1,11 @@
+
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
+from ddgs import DDGS
 
 load_dotenv()
+
 
 class BasicAgent:
     def __init__(self):
@@ -16,21 +19,55 @@ class BasicAgent:
             base_url="https://api.groq.com/openai/v1"
         )
 
+    def search_web(self, question):
+        try:
+            results = DDGS().text(
+                question[:1000],
+                max_results=5
+            )
+
+            if not results:
+                return "No web search results found."
+
+            context = []
+
+            for item in results:
+                context.append(
+                    f"Title: {item.get('title', '')}\n"
+                    f"Snippet: {item.get('body', '')}\n"
+                    f"URL: {item.get('href', '')}"
+                )
+
+            return "\n\n".join(context)
+
+        except Exception as e:
+            return f"Web search unavailable: {e}"
+
     def __call__(self, question: str) -> str:
+        web_context = self.search_web(question)
+
         response = self.client.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[
                 {
                     "role": "system",
                     "content": (
-                        "Solve the user's question carefully. "
-                        "Give a concise, accurate final answer. "
-                        "For calculations, verify the result. "
-                        "For factual questions, do not invent information. "
-                        "Return only the answer, without a 'FINAL ANSWER' label."
+                        "You are a research and reasoning agent. "
+                        "Use the supplied web search results when relevant. "
+                        "Verify facts using the available evidence. "
+                        "Do not invent information or claim to have "
+                        "watched videos or opened attachments. "
+                        "Follow the requested answer format exactly. "
+                        "Return only the final answer."
                     )
                 },
-                {"role": "user", "content": question}
+                {
+                    "role": "user",
+                    "content": (
+                        f"Question:\n{question}\n\n"
+                        f"Web search results:\n{web_context}"
+                    )
+                }
             ],
             temperature=0
         )
