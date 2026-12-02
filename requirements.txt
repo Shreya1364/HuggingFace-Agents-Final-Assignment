@@ -1,0 +1,5 @@
+gradio[oauth]
+requests
+pandas
+openai
+python-dotenv
